@@ -1196,8 +1196,9 @@
     errorEl.innerHTML = `<strong>${STRINGS.errorTitle}</strong>${msg}`;
   }
 
-  function init() {
-    const roots = document.querySelectorAll(".ttrpg-map-root:not([data-qz-ttrpg-map-inited])");
+  /** Builds the maps in `scope` (the page, or one popover preview) that aren't built yet. */
+  function init(scope = document) {
+    const roots = scope.querySelectorAll(".ttrpg-map-root:not([data-qz-ttrpg-map-inited])");
     roots.forEach((root) => {
       const errorAttr = root.getAttribute("data-qz-ttrpg-map-error");
       const cfgRaw = root.getAttribute("data-qz-ttrpg-map-cfg");
@@ -1226,8 +1227,14 @@
   }
 
   if (typeof document !== "undefined") {
-    document.addEventListener("nav", init);
-    document.addEventListener("render", init);
+    document.addEventListener("nav", () => init());
+    document.addEventListener("render", () => init());
+    // A popover preview (Quartz 5.6+) of a page with a map: build the maps in that preview. The
+    // preview is removed on the next navigation, whose cleanup destroys its maps.
+    document.addEventListener("popover", (event) => {
+      const element = event.detail?.element;
+      if (element) init(element);
+    });
     init();
   }
 })();
