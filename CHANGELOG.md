@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.4
+
+### Patch Changes
+
+- 9327ca4: Maps are built in popover previews instead of an empty box (needs Quartz 5.6, which announces previews with a `popover` event).
+
 ## 1.0.3
 
 ### Patch Changes
